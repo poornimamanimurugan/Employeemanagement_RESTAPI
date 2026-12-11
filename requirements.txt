@@ -1,0 +1,6 @@
+
+fastapi[standard]
+python-dotenv
+email-validator
+pytest
+httpx
