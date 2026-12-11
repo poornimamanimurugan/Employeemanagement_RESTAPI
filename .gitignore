@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 *.egg-info/
+
+# local source (remove if you intended to ignore)
+app/database.py
