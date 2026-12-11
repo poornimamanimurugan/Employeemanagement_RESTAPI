@@ -279,22 +279,3 @@ def delete_employee(employee_id: int):
 
     finally:
         connection.close()
-'''
-We will implement five API endpoints:
-HTTP method	  Endpoint	          Operation
-POST	    /employees/	          Add employee
-GET	        /employees/	          View all employees
-GET	        /employees/{id}	      View one employee
-PUT	        /employees/{id}	      Update employee
-DELETE	    /employees/{id}	      Delete employee'''
-
-'''
-The application:
-1. Receives employee information.
-2. Checks API authentication.
-3. Validates the employee information.
-4. Executes an SQL INSERT query.
-5. Saves the record.
-6. Retrieves the newly created employee.
-7. Returns the employee details in JSON.
-This is an example of a complete backend workflow.'''

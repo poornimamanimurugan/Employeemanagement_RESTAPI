@@ -1,13 +1,35 @@
+# Python virtual environment
 .venv/
-__pycache__/
-*.py[cod]
-*.db
+venv/
+env/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-.DS_Store
-.pytest_cache/
-*.egg-info/
 
-# local source (remove if you intended to ignore)
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Local-only source (kept out of GitHub per owner request)
 app/database.py

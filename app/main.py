@@ -1,25 +1,22 @@
-
 from contextlib import asynccontextmanager
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 
 from app.database import create_tables
-
 from app.routers import employees
+
+load_dotenv()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
-    # Create database and tables at startup
     create_tables()
-
     yield
 
 
 app = FastAPI(
     title="Employee Management API",
-
     description="""
     A Python REST API for managing employee records.
 
@@ -31,22 +28,18 @@ app = FastAPI(
     - API key authentication
     - SQLite database storage
     """,
-
     version="1.0.0",
-
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 
-# Register employee endpoints
 app.include_router(employees.router)
 
 
 @app.get("/")
 def home():
-
     return {
         "message": "Employee Management API is running",
         "version": "1.0.0",
-        "documentation": "/docs"
+        "documentation": "/docs",
     }
